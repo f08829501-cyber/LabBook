@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LabBook · Computer Lab Reservations</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>LabBook</div>
+  <nav>
+    <button data-page="timetable" class="on">Lab Timetable</button>
+    <button data-page="reserve">Reserve a PC</button>
+    <button data-page="supervisor">Supervisor</button>
+  </nav>
+  <p class="foot">Umm Al-Qura University<br>Project Management</p>
+</aside>
+
+<main>
+  <section id="timetable" class="page on">
+    <header><h1>Lab Timetable</h1><p>Free computers in every lab, hour by hour. Click a cell to reserve.</p></header>
+    <div class="bar">
+      <label>Day <input type="date" id="ttDate"></label>
+      <span class="legend"><i class="l0"></i>Full <i class="l1"></i>Few left <i class="l2"></i>Available</span>
+    </div>
+    <div class="card"><table id="grid"></table></div>
+  </section>
+
+  <section id="reserve" class="page">
+    <header><h1>Reserve a PC</h1><p>Choose the software you need and we show the matching free computers.</p></header>
+    <div class="two">
+      <form id="form" class="card">
+        <label>Student ID <input id="sid" inputmode="numeric" placeholder="e.g. 445006208"></label>
+        <label>Lab <select id="lab"></select></label>
+        <div class="row">
+          <label>Date <input type="date" id="day"></label>
+          <label>Start <select id="start"></select></label>
+          <label>Hours <select id="dur"><option>1</option><option>2</option></select></label>
+        </div>
+        <label>Software needed <select id="soft"></select></label>
+        <div id="pcs"></div>
+        <button id="go" type="submit" disabled>Reserve selected PC</button>
+        <p id="msg" class="msg"></p>
+      </form>
+      <div class="card"><h2>My reservations</h2><ul id="mine"></ul></div>
+    </div>
+  </section>
+
+  <section id="supervisor" class="page">
+    <header><h1>Supervisor Dashboard</h1><p>Check students in, mark no-shows and follow lab usage.</p></header>
+    <div class="bar">
+      <label>Lab <select id="svLab"></select></label>
+      <label>Day <input type="date" id="svDate"></label>
+    </div>
+    <div class="tiles">
+      <div><b id="tTotal">0</b>reservations</div>
+      <div><b id="tIn">0%</b>checked in</div>
+      <div><b id="tPeak">–</b>busiest hour</div>
+    </div>
+    <div class="card"><table id="svTable"></table></div>
+  </section>
+</main>
+
+<script src="js/store.js"></script>
+<script src="js/timetable.js"></script>
+<script src="js/reserve.js"></script>
+<script src="js/supervisor.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
